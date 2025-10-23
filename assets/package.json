@@ -10,7 +10,6 @@
     "phoenix": "file:../deps/phoenix",
     "phoenix_html": "file:../deps/phoenix_html",
     "phoenix_live_view": "file:../deps/phoenix_live_view",
-    "plantuml-encoder": "^1.4.0",
     "y-protocols": "^1.0.6",
     "yjs": "^13.6.18"
   }

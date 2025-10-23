@@ -1,7 +1,6 @@
 import * as Y from 'yjs'
 import { Socket } from 'phoenix'
 import { PhoenixChannelProvider } from './y-phoenix-channel'
-import plantumlEncoder from 'plantuml-encoder'
 
 // PlantUML Editor Hook with Yjs integration
 export const PlantUMLEditor = {
@@ -245,35 +244,30 @@ export const PlantUMLPreview = {
       return
     }
 
-    try {
-      // Encode PlantUML content
-      const encoded = plantumlEncoder.encode(content)
+    // Display loading state
+    this.el.innerHTML = '<p class="text-gray-400 text-center">Rendering diagram...</p>'
 
-      // Use PlantUML server to render
-      const url = `https://www.plantuml.com/plantuml/svg/${encoded}`
-
-      // Display loading state
-      this.el.innerHTML = '<p class="text-gray-400 text-center">Rendering diagram...</p>'
-
-      // Fetch and display the SVG
-      fetch(url)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Failed to render diagram')
-          }
-          return response.text()
-        })
-        .then(svg => {
-          this.el.innerHTML = svg
-        })
-        .catch(error => {
-          console.error('PlantUML render error:', error)
-          this.el.innerHTML = `<p class="text-red-500 text-center">Error rendering diagram: ${error.message}</p>`
-        })
-    } catch (error) {
-      console.error('PlantUML encoding error:', error)
-      this.el.innerHTML = `<p class="text-red-500 text-center">Error: ${error.message}</p>`
-    }
+    // Use local server endpoint for rendering
+    fetch('/api/plantuml/render', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ code: content })
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Failed to render diagram')
+        }
+        return response.text()
+      })
+      .then(svg => {
+        this.el.innerHTML = svg
+      })
+      .catch(error => {
+        console.error('PlantUML render error:', error)
+        this.el.innerHTML = `<p class="text-red-500 text-center">Error rendering diagram: ${error.message}</p>`
+      })
   },
 
   destroyed() {

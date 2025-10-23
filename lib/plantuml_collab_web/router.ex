@@ -23,10 +23,12 @@ defmodule PlantumlCollabWeb.Router do
     live "/diagram/:id", DiagramLive
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", PlantumlCollabWeb do
-  #   pipe_through :api
-  # end
+  # API routes
+  scope "/api", PlantumlCollabWeb do
+    pipe_through :api
+
+    post "/plantuml/render", PlantUMLController, :render_svg
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:plantuml_collab, :dev_routes) do
