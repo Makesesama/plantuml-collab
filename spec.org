@@ -1,0 +1,23 @@
+* Plantuml Collab
+A little website to generate plantuml diagrams.
+
+It should be similar to the official plantuml website, but support live collab.
+
+This should be powered by phoenix presence, phoenix channels and probably phoenix liveview.
+
+For syncing state we want to use [[https://github.com/satoren/y_ex?tab=readme-ov-file][satoren/y_ex: Yjs port for Elixir]].
+
+The frontend should be simple. We should look at how its done with https://github.com/satoren/y-phoenix-channel the demos.
+
+
+** Accounts
+No accounts should be needed.
+
+
+** Render Plantuml
+This should happen on client side
+
+
+** Links
+Starting a new diagram should open a site where the url can be shared. we can handle this state with genservers
+(one genserver per document)
